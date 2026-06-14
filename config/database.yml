@@ -1,0 +1,17 @@
+defaults: &defaults
+  adapter: postgresql
+  username: <%= ENV.fetch("PSQL_USERNAME", "postgres") %>
+  password: <%= ENV.fetch("PSQL_PASSWORD", "root") %>
+  host: <%= ENV.fetch("PSQL_HOST", "127.0.0.1") %>
+
+development:
+  <<: *defaults
+  database: <%= ENV.fetch("PSQL_DATABASE_DEV", "ak_portfolio_development") %>
+
+test:
+  <<: *defaults
+  database: <%= ENV.fetch("PSQL_DATABASE_TEST", "ak_portfolio_test") %>
+
+production:
+  <<: *defaults
+  database: <%= ENV.fetch("PSQL_DATABASE_PROD", "ak_portfolio_production") %>
